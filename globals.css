@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-paper font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid #C99A4B;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Signature element: the landed-cost ledger receipt */
+  .ledger {
+    @apply relative bg-paper text-ink rounded-md shadow-2xl;
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+  .ledger-row {
+    @apply flex items-baseline justify-between border-b border-ink/10 py-2 text-[13px] sm:text-sm;
+  }
+  .ledger-row:last-child {
+    @apply border-b-0;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-gold;
+  }
+  .hairline {
+    @apply border-t border-white/10;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-gold-light;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-sm border border-white/25 px-6 py-3 text-sm font-semibold text-paper transition-colors hover:border-gold hover:text-gold;
+  }
+}
